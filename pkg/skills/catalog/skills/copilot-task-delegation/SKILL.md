@@ -56,8 +56,10 @@ reproduced. Say which of these applies rather than delegating and hoping.
 Two tools do this, and the difference is whether the choice is recorded.
 
 - `assign_copilot_to_issue` launches directly. Correct when someone has explicitly asked
-  for this issue to be delegated. If they specify a model for that launch, use this
-  tool and pass its identifier in `model`. Omit it to let Copilot choose.
+  for this issue to be delegated. Pass the requested model identifier in `model` and
+  the requested agent profile in `custom_agent` (for example, `release-engineer` for
+  `release-engineer.agent.md`). These options can be used together. Omit either to
+  use Copilot's default for that option.
 - For other assignments, prefer `assign_copilot_to_issue_with_intent` where available. It
   carries `rationale` and `confidence` alongside the assignment, and
   `is_suggestion` lets you record the intent without launching anything. Use

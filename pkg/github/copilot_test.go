@@ -994,19 +994,21 @@ func TestAssignCopilotToIssue(t *testing.T) {
 	}
 }
 
-// Un modèle vide ou omis doit conserver la mutation historique, y compris son
-// en-tête. Le test vérifie le JSON reçu par GitHub indépendamment des types Go.
+// Sans modèle, la mutation conserve son en-tête historique. Le choix d'un
+// modèle et celui d'un profil d'agent doivent pouvoir coexister dans le JSON.
 func TestAssignCopilotToIssueModel(t *testing.T) {
 	t.Parallel()
 
 	tool := AssignCopilotToIssue(translations.NullTranslationHelper)
 	for _, tc := range []struct {
-		name  string
-		model *string
+		name        string
+		model       *string
+		customAgent string
 	}{
 		{name: "omitted"},
 		{name: "empty", model: new("")},
 		{name: "selected", model: new("example-model")},
+		{name: "selected with custom agent", model: new("example-model"), customAgent: "release-engineer"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			args := map[string]any{
@@ -1018,6 +1020,9 @@ func TestAssignCopilotToIssueModel(t *testing.T) {
 			}
 			if tc.model != nil {
 				args["model"] = *tc.model
+			}
+			if tc.customAgent != "" {
+				args["custom_agent"] = tc.customAgent
 			}
 
 			mutations := 0
@@ -1043,7 +1048,7 @@ func TestAssignCopilotToIssueModel(t *testing.T) {
 					mutations++
 					wantAssignment := map[string]any{
 						"baseRef":            "release",
-						"customAgent":        "",
+						"customAgent":        tc.customAgent,
 						"customInstructions": "Follow the release guidelines.",
 						"targetRepositoryId": "REPO",
 					}
