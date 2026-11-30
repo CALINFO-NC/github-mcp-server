@@ -161,6 +161,7 @@ func AssignCopilotToIssue(t translations.TranslationHelperFunc) inventory.Server
 		referenceLinks: []string{
 			"https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent",
 			"https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model#supported-models",
+			"https://docs.github.com/en/copilot/reference/custom-agents-configuration",
 		},
 	}
 
@@ -181,15 +182,15 @@ func AssignCopilotToIssue(t translations.TranslationHelperFunc) inventory.Server
 				Properties: map[string]*jsonschema.Schema{
 					"owner": {
 						Type:        "string",
-						Description: "Repository owner",
+						Description: "GitHub user or organization that owns the issue's repository, for example octo-org in octo-org/web-app",
 					},
 					"repo": {
 						Type:        "string",
-						Description: "Repository name",
+						Description: "Repository name only, for example web-app in octo-org/web-app",
 					},
 					"issue_number": {
 						Type:        "number",
-						Description: "Issue number",
+						Description: "Number of the existing issue in this repository. For issue #42, pass the integer 42",
 					},
 					"model": {
 						// Les modèles disponibles dépendent du compte et des politiques GitHub.
@@ -201,15 +202,19 @@ func AssignCopilotToIssue(t translations.TranslationHelperFunc) inventory.Server
 					},
 					"base_ref": {
 						Type:        "string",
-						Description: "Git reference (e.g., branch) that the agent will start its work from. If not specified, defaults to the repository's default branch",
+						Description: "Existing branch to start work from, for example main or release/1.x. Omit to use the repository's default branch",
 					},
 					"custom_instructions": {
 						Type:        "string",
-						Description: "Optional custom instructions to guide the agent beyond the issue body. Use this to provide additional context, constraints, or guidance that is not captured in the issue description",
+						Description: "Additional guidance beyond the issue body, in plain text. For example, 'Add a regression test for empty input'",
 					},
 					"custom_agent": {
-						Type:        "string",
-						Description: "Optional custom agent slug to use instead of the default Copilot coding agent",
+						// Les profils peuvent être propres au dépôt ou partagés par son organisation.
+						// Le nom du fichier donne l'identifiant, même si le profil affiche un autre nom.
+						Type: "string",
+						Description: "Agent profile filename without the .agent.md or .md suffix. For .github/agents/release-engineer.agent.md, " +
+							"pass release-engineer even if its display name is Release Engineer. To find repository profiles, use get_file_contents on .github/agents " +
+							"on the target branch. The issue's Assignees > Copilot dialog also shows shared agents. Omit to use the default Copilot agent",
 					},
 				},
 				Required: []string{"owner", "repo", "issue_number"},

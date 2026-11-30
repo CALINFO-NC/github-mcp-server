@@ -809,13 +809,13 @@ For negotiated supported protocol versions `2026-07-28` or newer, the consolidat
 
 - **assign_copilot_to_issue** - Assign Copilot to issue
   - **OAuth Challenge Scopes**: `repo`
-  - `base_ref`: Git reference (e.g., branch) that the agent will start its work from. If not specified, defaults to the repository's default branch (string, optional)
-  - `custom_agent`: Optional custom agent slug to use instead of the default Copilot coding agent (string, optional)
-  - `custom_instructions`: Optional custom instructions to guide the agent beyond the issue body. Use this to provide additional context, constraints, or guidance that is not captured in the issue description (string, optional)
-  - `issue_number`: Issue number (number, required)
+  - `base_ref`: Existing branch to start work from, for example main or release/1.x. Omit to use the repository's default branch (string, optional)
+  - `custom_agent`: Agent profile filename without the .agent.md or .md suffix. For .github/agents/release-engineer.agent.md, pass release-engineer even if its display name is Release Engineer. To find repository profiles, use get_file_contents on .github/agents on the target branch. The issue's Assignees > Copilot dialog also shows shared agents. Omit to use the default Copilot agent (string, optional)
+  - `custom_instructions`: Additional guidance beyond the issue body, in plain text. For example, 'Add a regression test for empty input' (string, optional)
+  - `issue_number`: Number of the existing issue in this repository. For issue #42, pass the integer 42 (number, required)
   - `model`: Copilot cloud agent model ID, for example gpt-6.2-astra (GPT-6.2 Astra), gpt-6.2-sol, or claude-sonnet-5.5. To see which models your plan and organization allow, open the issue on GitHub and select Assignees > Copilot. Omit this field for automatic model selection (string, optional)
-  - `owner`: Repository owner (string, required)
-  - `repo`: Repository name (string, required)
+  - `owner`: GitHub user or organization that owns the issue's repository, for example octo-org in octo-org/web-app (string, required)
+  - `repo`: Repository name only, for example web-app in octo-org/web-app (string, required)
 
 - **request_copilot_review** - Request Copilot review
   - **OAuth Challenge Scopes**: `repo`

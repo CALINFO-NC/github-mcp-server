@@ -68,6 +68,19 @@ Two tools do this, and the difference is whether the choice is recorded.
 - It belongs to an opt-in toolset and may simply not be present. If it is absent, fall
   back to the direct assignment and say that the reasoning was not recorded with it.
 
+This call assigns issue 42 using the profile `.github/agents/release-engineer.agent.md`
+on the default branch of `octo-org/web-app`. It assumes GPT-6.2 Astra is available to the caller.
+
+```json
+{
+  "owner": "octo-org",
+  "repo": "web-app",
+  "issue_number": 42,
+  "model": "gpt-6.2-astra",
+  "custom_agent": "release-engineer"
+}
+```
+
 `rationale` is one sentence naming the concrete signal — "well-scoped defect with a
 failing test attached", not "seems suitable". `confidence` is `HIGH` only for an
 explicit instruction or an unambiguous signal; `MEDIUM` for a reasonable inference;
